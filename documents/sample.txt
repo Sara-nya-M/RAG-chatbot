@@ -1,0 +1,43 @@
+# RAG Chatbot Sample Document
+
+## What is a RAG Chatbot?
+A Retrieval-Augmented Generation (RAG) chatbot combines the power of large language models (LLMs) with a knowledge retrieval system. Instead of relying solely on the model's training data, a RAG chatbot retrieves relevant information from a document store and uses it to generate accurate, context-aware responses.
+
+## How Does It Work?
+1. Documents are loaded and split into smaller chunks.
+2. Each chunk is converted into a vector embedding using an embedding model.
+3. These embeddings are stored in a vector database (e.g., FAISS).
+4. When a user asks a question, the query is also embedded.
+5. The system finds the most similar document chunks using vector similarity search.
+6. The retrieved chunks are passed as context to the LLM, which generates a final answer.
+
+## Technologies Used
+- **FastAPI**: Python web framework for building the REST API backend.
+- **Ollama**: Local LLM runtime supporting models like Mistral and LLaMA.
+- **LangChain**: Framework for building LLM-powered applications.
+- **FAISS**: Facebook AI Similarity Search — a fast vector database.
+- **nomic-embed-text**: A high-quality embedding model for converting text to vectors.
+- **Mistral**: The default LLM used for generating responses.
+- **React**: JavaScript library used for the frontend chatbot interface.
+- **Tailwind CSS**: Utility-first CSS framework for styling.
+
+## Features
+- Upload and process PDF and text documents.
+- Ask questions and get answers grounded in the uploaded documents.
+- View source references for each answer.
+- Clear and rebuild the knowledge base at any time.
+
+## Getting Started
+1. Start Ollama: `ollama serve`
+2. Pull required models: `ollama pull mistral` and `ollama pull nomic-embed-text`
+3. Start the backend: `python rag_chatbot_backend.py`
+4. Start the frontend: `cd chatbot && npm start`
+5. Open http://localhost:3000 in your browser.
+6. Add documents to the `documents/` folder, then click "Process Documents".
+7. Start chatting!
+
+## Tips
+- The more relevant documents you add, the better the answers will be.
+- Supported file formats: .txt, .pdf
+- The vector database is saved locally so you don't need to re-process documents every time.
+- You can use any Ollama-compatible model by changing the LLM_MODEL setting in the backend.
